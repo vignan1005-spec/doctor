@@ -1,0 +1,71 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v4.0.1)
+
+2026-01-12T15:37:56.662+05:30  INFO 7692 --- [doctor] [           main] com.example.doctor.DoctorApplication     : Starting DoctorApplication v0.0.1-SNAPSHOT using Java 25 with PID 7692 (C:\JavaPrograms\doctor\target\doctor-0.0.1-SNAPSHOT.jar started by 2464206 in C:\JavaPrograms\doctor)
+2026-01-12T15:37:56.675+05:30  INFO 7692 --- [doctor] [           main] com.example.doctor.DoctorApplication     : No active profile set, falling back to 1 default profile: "default"
+2026-01-12T15:37:57.648+05:30  INFO 7692 --- [doctor] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-01-12T15:37:57.707+05:30  INFO 7692 --- [doctor] [           main] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 46 ms. Found 4 JPA repository interfaces.
+2026-01-12T15:37:58.398+05:30  INFO 7692 --- [doctor] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat initialized with port 8081 (http)
+2026-01-12T15:37:58.413+05:30  INFO 7692 --- [doctor] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-12T15:37:58.414+05:30  INFO 7692 --- [doctor] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/11.0.15]
+2026-01-12T15:37:58.455+05:30  INFO 7692 --- [doctor] [           main] b.w.c.s.WebApplicationContextInitializer : Root WebApplicationContext: initialization completed in 1704 ms
+2026-01-12T15:37:58.667+05:30  INFO 7692 --- [doctor] [           main] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-01-12T15:37:58.739+05:30  INFO 7692 --- [doctor] [           main] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.2.0.Final
+2026-01-12T15:37:59.251+05:30  INFO 7692 --- [doctor] [           main] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-01-12T15:37:59.285+05:30  INFO 7692 --- [doctor] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-12T15:37:59.458+05:30  INFO 7692 --- [doctor] [           main] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:doctordb user=SA
+2026-01-12T15:37:59.489+05:30  INFO 7692 --- [doctor] [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-12T15:37:59.545+05:30  INFO 7692 --- [doctor] [           main] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+	Database JDBC URL [jdbc:h2:mem:doctordb]
+	Database driver: H2 JDBC Driver
+	Database dialect: H2Dialect
+	Database version: 2.4.240
+	Default catalog/schema: DOCTORDB/PUBLIC
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: 100
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-01-12T15:38:00.439+05:30  INFO 7692 --- [doctor] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+Hibernate: create table doctor_profiles (id BINARY(16) not null, bio varchar(255), consultation_fee float(53), qualification varchar(255), user_id BINARY(16) not null, primary key (id))
+Hibernate: create table doctor_specializations (doctor_id BINARY(16) not null, specialization_id BINARY(16) not null, primary key (doctor_id, specialization_id))
+Hibernate: create table patient_profiles (id BINARY(16) not null, address varchar(255), gender varchar(255), medical_history varchar(255), user_id BINARY(16) not null, primary key (id))
+Hibernate: create table specializations (id BINARY(16) not null, name varchar(255) not null, primary key (id))
+Hibernate: create table users (id BINARY(16) not null, created_at timestamp(6) with time zone, email varchar(255) not null, enabled boolean not null, first_name varchar(255), last_name varchar(255), password varchar(255) not null, phone varchar(255), role enum ('ROLE_ADMIN','ROLE_DOCTOR','ROLE_PATIENT') not null, primary key (id))
+Hibernate: alter table if exists doctor_profiles drop constraint if exists UKf2ac4saatw7tnup2kqa53oqkl
+Hibernate: alter table if exists doctor_profiles add constraint UKf2ac4saatw7tnup2kqa53oqkl unique (user_id)
+Hibernate: alter table if exists patient_profiles drop constraint if exists UKm1vq601k5agscsnei45j7bcv1
+Hibernate: alter table if exists patient_profiles add constraint UKm1vq601k5agscsnei45j7bcv1 unique (user_id)
+Hibernate: alter table if exists specializations drop constraint if exists UK3lckmb5m8qfrxyyry2y6ovh9b
+Hibernate: alter table if exists specializations add constraint UK3lckmb5m8qfrxyyry2y6ovh9b unique (name)
+Hibernate: alter table if exists users drop constraint if exists UK6dotkott2kjsp8vw4d0m25fb7
+Hibernate: alter table if exists users add constraint UK6dotkott2kjsp8vw4d0m25fb7 unique (email)
+Hibernate: alter table if exists doctor_profiles add constraint FKhrpk2q09sjwf9en18301dioyr foreign key (user_id) references users
+Hibernate: alter table if exists doctor_specializations add constraint FKj5b7r8uytrpf6fpg6aa8jd1ew foreign key (specialization_id) references specializations
+Hibernate: alter table if exists doctor_specializations add constraint FKm8q2tun20ke7uoxg6j033b3jb foreign key (doctor_id) references doctor_profiles
+Hibernate: alter table if exists patient_profiles add constraint FK48bdvcabhgaa1bqphn9jijwn2 foreign key (user_id) references users
+2026-01-12T15:38:00.547+05:30  INFO 7692 --- [doctor] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-01-12T15:38:00.632+05:30  INFO 7692 --- [doctor] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-01-12T15:38:01.537+05:30  WARN 7692 --- [doctor] [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-12T15:38:02.214+05:30  INFO 7692 --- [doctor] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+2026-01-12T15:38:02.258+05:30  INFO 7692 --- [doctor] [           main] com.example.doctor.DoctorApplication     : Started DoctorApplication in 6.086 seconds (process running for 6.622)
+Hibernate: select count(*) from users u1_0
+Hibernate: select u1_0.id,u1_0.created_at,u1_0.email,u1_0.enabled,u1_0.first_name,u1_0.last_name,u1_0.password,u1_0.phone,u1_0.role from users u1_0 where u1_0.id=?
+Hibernate: insert into users (created_at,email,enabled,first_name,last_name,password,phone,role,id) values (?,?,?,?,?,?,?,?,?)
+Hibernate: select count(*) from specializations s1_0
+Hibernate: select s1_0.id,s1_0.name from specializations s1_0 where s1_0.id=?
+Hibernate: insert into specializations (name,id) values (?,?)
+Hibernate: select s1_0.id,s1_0.name from specializations s1_0 where s1_0.id=?
+Hibernate: insert into specializations (name,id) values (?,?)
+Hibernate: select s1_0.id,s1_0.name from specializations s1_0 where s1_0.id=?
+Hibernate: insert into specializations (name,id) values (?,?)
+Hibernate: select s1_0.id,s1_0.name from specializations s1_0 where s1_0.id=?
+Hibernate: insert into specializations (name,id) values (?,?)
